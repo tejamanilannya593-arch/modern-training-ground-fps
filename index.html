@@ -6,8 +6,54 @@
     <title>现代训练场 FPS</title>
   </head>
   <body>
-    <div id="app"></div>
+    <div id="app">
+      <div class="world" data-world></div>
+      <div class="vignette"></div>
+      <div class="hud">
+        <div class="scoreboard"><strong data-hud-score>0 : 0</strong><span data-hud-timer>5:00</span></div>
+        <canvas class="radar" width="128" height="128" data-radar></canvas>
+        <div class="killfeed" data-killfeed></div>
+        <div class="player-info"><strong><span data-hud-health>100</span> HP</strong><span data-hud-money>$ 800</span></div>
+        <div class="weapon-info"><strong data-hud-weapon>P9 手枪</strong><span data-hud-ammo>12 / 48</span></div>
+        <div class="crosshair"><i></i><i></i><i></i><i></i></div>
+        <div class="hit-marker" data-hit-marker>×</div>
+        <div class="scope-overlay" data-scope></div>
+      </div>
+
+      <section class="menu-panel visible" data-menu-main>
+        <p class="eyebrow">TACTICAL TRAINING SIMULATION</p>
+        <h1>灰域训练场</h1>
+        <p>单人限时击杀赛 · 5 个动态难度 AI · 25 击杀获胜</p>
+        <label>画质
+          <select data-quality>
+            <option value="low">低</option>
+            <option value="medium" selected>中</option>
+            <option value="high">高</option>
+          </select>
+        </label>
+        <button class="primary" data-start>进入装备采购</button>
+        <div class="controls">WASD 移动 · Shift 静步 · Space 跳跃 · 鼠标射击 · 1-5 切换 · R 换弹 · B 购买</div>
+      </section>
+
+      <section class="menu-panel" data-menu-pause>
+        <p class="eyebrow">SIMULATION PAUSED</p>
+        <h2>训练已暂停</h2>
+        <button class="primary" data-resume>继续训练</button>
+      </section>
+
+      <section class="menu-panel" data-menu-ended>
+        <p class="eyebrow">AFTER ACTION REPORT</p>
+        <h2 data-result>任务完成</h2>
+        <button class="primary" data-restart>重新开始</button>
+      </section>
+
+      <section class="buy-menu" data-buy-menu>
+        <div class="buy-header"><div><p class="eyebrow">EQUIPMENT ACQUISITION</p><h2>采购装备</h2></div><strong data-buy-balance>$ 800</strong></div>
+        <div class="buy-list" data-buy-list></div>
+        <p data-buy-status>选择装备后部署</p>
+        <button class="primary" data-deploy>部署</button>
+      </section>
+    </div>
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>
-

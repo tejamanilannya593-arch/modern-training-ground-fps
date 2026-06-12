@@ -4,8 +4,10 @@ export default defineConfig({
   server: {
     host: '127.0.0.1'
   },
+  build: {
+    chunkSizeWarningLimit: 600
+  },
   test: {
     environment: 'node'
   }
 });
-

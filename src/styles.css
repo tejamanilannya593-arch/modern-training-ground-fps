@@ -2,6 +2,17 @@
   box-sizing: border-box;
 }
 
+:root {
+  color-scheme: dark;
+  --panel: rgba(13, 21, 24, 0.92);
+  --panel-soft: rgba(20, 31, 35, 0.84);
+  --line: rgba(185, 207, 207, 0.24);
+  --text-soft: #aebdbc;
+  --accent: #c6a95f;
+  --cyan: #70d4e8;
+  --danger: #e27164;
+}
+
 html,
 body,
 #app {
@@ -14,3 +25,355 @@ body,
   font-family: Inter, "Microsoft YaHei", sans-serif;
 }
 
+button,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.world,
+.world canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle, transparent 45%, rgba(1, 7, 8, 0.26) 100%);
+  mix-blend-mode: multiply;
+}
+
+.hud {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  text-shadow: 0 2px 6px #000;
+}
+
+.scoreboard {
+  position: absolute;
+  top: 18px;
+  left: 50%;
+  display: grid;
+  min-width: 180px;
+  transform: translateX(-50%);
+  padding: 8px 18px 7px;
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--accent);
+  background: rgba(8, 14, 16, 0.76);
+  text-align: center;
+  backdrop-filter: blur(10px);
+}
+
+.scoreboard strong {
+  font: 700 23px/1.1 ui-monospace, monospace;
+  letter-spacing: 0.12em;
+}
+
+.scoreboard span {
+  color: var(--text-soft);
+  font: 700 12px/1.4 ui-monospace, monospace;
+}
+
+.radar {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  width: 128px;
+  height: 128px;
+}
+
+.killfeed {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  display: grid;
+  justify-items: end;
+  gap: 5px;
+}
+
+.killfeed-item {
+  padding: 6px 9px;
+  border-right: 3px solid var(--cyan);
+  background: rgba(7, 13, 15, 0.68);
+  font: 700 12px/1.2 ui-monospace, monospace;
+}
+
+.killfeed-item.good {
+  border-color: var(--accent);
+}
+
+.killfeed-item.bad {
+  border-color: var(--danger);
+}
+
+.player-info,
+.weapon-info {
+  position: absolute;
+  bottom: 24px;
+  display: grid;
+  min-width: 155px;
+  padding: 11px 14px;
+  border: 1px solid var(--line);
+  background: rgba(7, 13, 15, 0.72);
+  backdrop-filter: blur(8px);
+}
+
+.player-info {
+  left: 24px;
+  border-left: 3px solid var(--cyan);
+}
+
+.weapon-info {
+  right: 24px;
+  border-right: 3px solid var(--accent);
+  text-align: right;
+}
+
+.player-info strong,
+.weapon-info strong {
+  font: 700 18px/1.2 ui-monospace, monospace;
+}
+
+.player-info span,
+.weapon-info span {
+  color: var(--text-soft);
+  font: 700 13px/1.4 ui-monospace, monospace;
+}
+
+.crosshair,
+.hit-marker {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.crosshair i {
+  position: absolute;
+  display: block;
+  width: 8px;
+  height: 2px;
+  background: rgba(241, 247, 246, 0.9);
+  box-shadow: 0 0 3px #000;
+}
+
+.crosshair i:nth-child(1) { transform: translate(-16px, -1px); }
+.crosshair i:nth-child(2) { transform: translate(8px, -1px); }
+.crosshair i:nth-child(3) { transform: translate(-4px, -13px) rotate(90deg); }
+.crosshair i:nth-child(4) { transform: translate(-4px, 11px) rotate(90deg); }
+
+.hit-marker {
+  visibility: hidden;
+  color: white;
+  font: 700 34px/1 monospace;
+}
+
+.hit-marker.visible {
+  visibility: visible;
+}
+
+.hit-marker.headshot {
+  color: var(--accent);
+}
+
+.scope-overlay {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+  background:
+    linear-gradient(transparent calc(50% - 1px), rgba(0, 0, 0, 0.8) 50%, transparent calc(50% + 1px)),
+    linear-gradient(90deg, transparent calc(50% - 1px), rgba(0, 0, 0, 0.8) 50%, transparent calc(50% + 1px)),
+    radial-gradient(circle, transparent 0 33%, rgba(0, 0, 0, 0.96) 33.5% 100%);
+}
+
+.scope-overlay.visible {
+  visibility: visible;
+}
+
+.scope-overlay.visible + * {
+  visibility: hidden;
+}
+
+.menu-panel,
+.buy-menu {
+  position: absolute;
+  z-index: 10;
+  display: none;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(18px);
+}
+
+.menu-panel.visible,
+.buy-menu.visible {
+  display: block;
+}
+
+.menu-panel {
+  top: 50%;
+  left: 50%;
+  width: min(520px, calc(100vw - 40px));
+  transform: translate(-50%, -50%);
+  padding: 38px;
+  border-top: 4px solid var(--accent);
+}
+
+.menu-panel h1 {
+  margin: 4px 0 12px;
+  font-size: clamp(38px, 7vw, 74px);
+  line-height: 0.95;
+  letter-spacing: -0.07em;
+}
+
+.menu-panel h2,
+.buy-menu h2 {
+  margin: 3px 0 12px;
+  font-size: 36px;
+  letter-spacing: -0.05em;
+}
+
+.menu-panel p {
+  color: var(--text-soft);
+  line-height: 1.7;
+}
+
+.eyebrow {
+  margin: 0;
+  color: var(--accent) !important;
+  font: 800 11px/1.2 ui-monospace, monospace;
+  letter-spacing: 0.18em;
+}
+
+.menu-panel label {
+  display: grid;
+  gap: 7px;
+  margin: 24px 0 12px;
+  color: var(--text-soft);
+  font-size: 13px;
+}
+
+select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  background: #111c20;
+  color: white;
+}
+
+.primary {
+  width: 100%;
+  margin-top: 12px;
+  padding: 13px 18px;
+  border: 1px solid #dac075;
+  background: linear-gradient(135deg, #d1b66c, #9f843f);
+  color: #121616;
+  font-weight: 900;
+  letter-spacing: 0.05em;
+}
+
+.primary:hover {
+  filter: brightness(1.1);
+}
+
+.controls {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  color: #849595;
+  font: 600 11px/1.8 ui-monospace, monospace;
+}
+
+.buy-menu {
+  top: 50%;
+  left: 50%;
+  width: min(760px, calc(100vw - 40px));
+  transform: translate(-50%, -50%);
+  padding: 30px;
+  border-top: 4px solid var(--cyan);
+}
+
+.buy-header {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.buy-header strong {
+  color: var(--accent);
+  font: 800 24px/1 ui-monospace, monospace;
+}
+
+.buy-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin: 18px 0;
+}
+
+.buy-card {
+  display: grid;
+  gap: 6px;
+  padding: 17px;
+  border: 1px solid var(--line);
+  background: var(--panel-soft);
+  color: white;
+  text-align: left;
+}
+
+.buy-card:hover {
+  border-color: var(--accent);
+}
+
+.buy-card.owned {
+  border-color: var(--cyan);
+}
+
+.buy-card strong {
+  color: var(--accent);
+}
+
+.buy-card small,
+.buy-menu > p {
+  color: var(--text-soft);
+}
+
+.fatal-error {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(560px, calc(100vw - 40px));
+  transform: translate(-50%, -50%);
+  padding: 36px;
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--danger);
+  background: var(--panel);
+}
+
+.fatal-error pre {
+  overflow: auto;
+  padding: 12px;
+  background: #090d0f;
+  color: #e7a59e;
+  white-space: pre-wrap;
+}
+
+@media (max-width: 700px) {
+  .buy-list {
+    grid-template-columns: 1fr;
+  }
+
+  .radar {
+    width: 100px;
+    height: 100px;
+  }
+}
