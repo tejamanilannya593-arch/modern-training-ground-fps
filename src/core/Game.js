@@ -68,9 +68,9 @@ export class Game {
     this.#animate();
   }
 
-  openBuy(status) {
+  openBuy(status, live = false) {
     void this.audio.enable();
-    this.mode = 'buying';
+    this.mode = live ? 'buying-live' : 'buying';
     document.exitPointerLock?.();
     this.menu.hideAll();
     this.buyMenu.show(this.weapons.snapshot(), this.economy.balance, status);
@@ -117,7 +117,7 @@ export class Game {
 
   #bindEvents() {
     window.addEventListener('keydown', (event) => {
-      if (event.code === 'KeyB' && this.mode === 'playing') this.openBuy('使用击杀奖励购买武器');
+      if (event.code === 'KeyB' && this.mode === 'playing') this.openBuy('采购期间战斗仍会继续', true);
     });
     document.addEventListener('pointerlockchange', () => {
       if (!this.input.locked && this.mode === 'playing') this.pause();
@@ -146,7 +146,7 @@ export class Game {
     const delta = Math.min(time - this.lastFrameAt, 0.05);
     this.lastFrameAt = time;
 
-    if (this.mode === 'playing') {
+    if (this.mode === 'playing' || this.mode === 'buying-live') {
       this.state.update(delta);
       const moved = this.player.update(delta, this.weapons.current.speed);
       this.weapons.update(time, delta, [...this.world.ground.shotBlockers, ...this.bots.hitTargets]);
