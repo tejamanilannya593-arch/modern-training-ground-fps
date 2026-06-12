@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { BotBrain } from './BotBrain.js';
+import { calculateBotAccuracy, calculateBotDamage } from './AimModel.js';
 
 export class Bot {
   constructor({ id, scene, collision, navPoints, spawn, events }) {
@@ -42,9 +43,9 @@ export class Bot {
       this.group.lookAt(playerPosition.x, 1, playerPosition.z);
       if (this.fireCooldown <= 0) {
         this.fireCooldown = parameters.fireInterval + Math.random() * 0.16;
-        const accuracy = Math.max(0.12, 1 - parameters.aimError * distance);
+        const accuracy = calculateBotAccuracy({ distance, pressure: parameters.pressure });
         if (Math.random() < accuracy) {
-          const killed = player.damage(8 + Math.random() * 9);
+          const killed = player.damage(calculateBotDamage());
           this.events.emit('player-damaged', { health: player.health });
           if (killed) this.events.emit('player-killed', { bot: this });
         }
@@ -150,11 +151,22 @@ export class Bot {
   }
 
   #flash() {
-    for (const child of this.group.children) {
-      const original = child.material.emissive?.getHex() ?? 0;
-      child.material.emissive?.setHex(0x551111);
-      window.setTimeout(() => child.material.emissive?.setHex(original), 80);
-    }
+    const originals = new Map();
+    this.group.traverse((child) => {
+      if (!child.material?.emissive || originals.has(child.material)) return;
+      originals.set(child.material, {
+        color: child.material.emissive.getHex(),
+        intensity: child.material.emissiveIntensity
+      });
+      child.material.emissive.setHex(0xff2418);
+      child.material.emissiveIntensity = 1.8;
+    });
+    window.setTimeout(() => {
+      for (const [partMaterial, original] of originals) {
+        partMaterial.emissive.setHex(original.color);
+        partMaterial.emissiveIntensity = original.intensity;
+      }
+    }, 145);
   }
 }
 

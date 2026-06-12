@@ -15,12 +15,11 @@ export class DifficultyDirector {
 
   get parameters() {
     return {
-      reactionSeconds: 0.75 - this.pressure * 0.48,
-      aimError: 0.19 - this.pressure * 0.13,
-      fireInterval: 0.55 - this.pressure * 0.25,
+      pressure: this.pressure,
+      reactionSeconds: 0.95 - this.pressure * 0.35,
+      fireInterval: 0.72 - this.pressure * 0.22,
       aggression: 0.3 + this.pressure * 0.6,
       hearingRange: 8 + this.pressure * 10
     };
   }
 }
-

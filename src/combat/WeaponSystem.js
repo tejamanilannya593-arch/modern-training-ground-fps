@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { WEAPONS, WEAPON_ORDER } from '../config/weaponConfig.js';
 import { RecoilModel } from './RecoilModel.js';
 import { resolveDamage } from './HitResolver.js';
+import { calculateShotSpread, isMovementInputActive } from './AccuracyModel.js';
 
 export class WeaponSystem {
   constructor({ camera, scene, input, events, effects, audio }) {
@@ -81,22 +82,27 @@ export class WeaponSystem {
     if (Number.isFinite(ammo.magazine)) ammo.magazine -= 1;
     this.lastShotAt = time;
     const recoilValue = this.recoil.fire();
-    this.camera.rotation.x += weapon.recoil * 0.16;
     this.audio.gunshot(weapon.id);
     const muzzle = new THREE.Vector3();
     this.viewModel.getWorldPosition(muzzle);
     this.effects.muzzle(muzzle);
 
-    const movingSpread = this.input.keys.size > 0 ? weapon.spread * 1.65 : weapon.spread;
-    const spread = movingSpread + recoilValue * 0.004;
+    const spread = calculateShotSpread({
+      baseSpread: weapon.spread,
+      moving: isMovementInputActive(this.input.keys),
+      recoil: recoilValue
+    });
     const direction = new THREE.Vector3(
       (Math.random() - 0.5) * spread,
       (Math.random() - 0.5) * spread,
       -1
     ).normalize().applyQuaternion(this.camera.quaternion);
-    this.raycaster.set(this.camera.position, direction);
+    const origin = this.camera.position.clone();
+    this.raycaster.set(origin, direction);
     this.raycaster.far = weapon.range;
     const intersections = this.raycaster.intersectObjects(targets, true);
+    const endpoint = intersections[0]?.point.clone() ?? origin.clone().addScaledVector(direction, weapon.range);
+    this.effects.tracer(muzzle.clone(), endpoint, Boolean(intersections[0]?.object.userData.bot));
     if (intersections.length > 0) this.#resolveHit(intersections[0], weapon);
     this.events.emit('weapon-fired', this.snapshot());
   }
@@ -132,6 +138,7 @@ export class WeaponSystem {
     if (bot?.alive) {
       const damage = resolveDamage({ baseDamage: weapon.damage, zone, headMultiplier: weapon.id === 'sniper' ? 2 : 4 });
       bot.damage(damage, zone === 'head');
+      this.effects.impact(intersection.point, zone === 'head' ? 0xffd36a : 0xff4b3e);
       this.effects.hitMarker(zone === 'head');
       this.audio.hit();
     } else {
@@ -173,4 +180,3 @@ export class WeaponSystem {
     }
   }
 }
-

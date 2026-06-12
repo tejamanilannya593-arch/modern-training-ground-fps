@@ -38,8 +38,9 @@ export class HUD {
 
   showHitMarker(headshot) {
     this.hitMarker.classList.toggle('headshot', headshot);
+    this.hitMarker.classList.remove('visible');
+    void this.hitMarker.offsetWidth;
     this.hitMarker.classList.add('visible');
-    window.setTimeout(() => this.hitMarker.classList.remove('visible'), 100);
+    window.setTimeout(() => this.hitMarker.classList.remove('visible'), 190);
   }
 }
-
