@@ -31,6 +31,9 @@
             <option value="high">高</option>
           </select>
         </label>
+        <label>鼠标灵敏度 <output data-sensitivity-value>1.0</output>
+          <input type="range" min="0.2" max="3" step="0.1" value="1" data-sensitivity />
+        </label>
         <button class="primary" data-start>进入装备采购</button>
         <div class="controls">WASD 移动 · Shift 静步 · Space 跳跃 · 鼠标射击 · 1-5 切换 · R 换弹 · B 购买</div>
       </section>
@@ -38,6 +41,9 @@
       <section class="menu-panel" data-menu-pause>
         <p class="eyebrow">SIMULATION PAUSED</p>
         <h2>训练已暂停</h2>
+        <label>鼠标灵敏度 <output data-sensitivity-value>1.0</output>
+          <input type="range" min="0.2" max="3" step="0.1" value="1" data-sensitivity />
+        </label>
         <button class="primary" data-resume>继续训练</button>
       </section>
 

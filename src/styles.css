@@ -30,6 +30,17 @@ select {
   font: inherit;
 }
 
+input[type="range"] {
+  width: 100%;
+  accent-color: var(--accent);
+}
+
+output {
+  float: right;
+  color: var(--accent);
+  font: 800 13px/1 ui-monospace, monospace;
+}
+
 button {
   cursor: pointer;
 }

@@ -1,5 +1,5 @@
 export class MenuController {
-  constructor(root, onStart, onResume, onRestart, onQuality) {
+  constructor(root, onStart, onResume, onRestart, onQuality, onSensitivity) {
     this.root = root;
     this.main = root.querySelector('[data-menu-main]');
     this.pause = root.querySelector('[data-menu-pause]');
@@ -9,6 +9,14 @@ export class MenuController {
     root.querySelector('[data-resume]').addEventListener('click', onResume);
     root.querySelector('[data-restart]').addEventListener('click', onRestart);
     root.querySelector('[data-quality]').addEventListener('change', (event) => onQuality(event.target.value));
+    for (const input of root.querySelectorAll('[data-sensitivity]')) {
+      input.addEventListener('input', (event) => {
+        const value = Number(event.target.value);
+        for (const linked of root.querySelectorAll('[data-sensitivity]')) linked.value = value;
+        for (const output of root.querySelectorAll('[data-sensitivity-value]')) output.textContent = value.toFixed(1);
+        onSensitivity(value);
+      });
+    }
   }
 
   hideAll() {
@@ -28,4 +36,3 @@ export class MenuController {
     this.ended.classList.add('visible');
   }
 }
-

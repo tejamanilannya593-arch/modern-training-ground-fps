@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { LookController } from './LookController.js';
 
 export const PLAYER_MOVEMENT = Object.freeze({
   walkSpeed: 5.2,
@@ -20,10 +21,11 @@ export class PlayerMovement {
     this.pitch = 0;
     this.grounded = true;
     this.position = new THREE.Vector3(-27, PLAYER_MOVEMENT.eyeHeight, -14);
+    this.look = new LookController({ sensitivity: 1, maxFrameDelta: 80, smoothing: 18 });
   }
 
   update(deltaSeconds, speedMultiplier = 1) {
-    const look = this.input.consumeLook();
+    const look = this.look.update(this.input.consumeLook(), deltaSeconds);
     this.yaw -= look.x * 0.0021;
     this.pitch = THREE.MathUtils.clamp(this.pitch - look.y * 0.0021, -1.48, 1.48);
 
@@ -60,5 +62,9 @@ export class PlayerMovement {
   teleport(x, z) {
     this.position.set(x, PLAYER_MOVEMENT.eyeHeight, z);
     this.velocityY = 0;
+  }
+
+  setSensitivity(value) {
+    this.look.setSensitivity(value);
   }
 }

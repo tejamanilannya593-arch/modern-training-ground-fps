@@ -11,8 +11,8 @@ export class InputController {
     window.addEventListener('mouseup', (event) => this.buttons.delete(event.button));
     window.addEventListener('mousemove', (event) => {
       if (!this.locked) return;
-      this.lookDelta.x += event.movementX;
-      this.lookDelta.y += event.movementY;
+      this.lookDelta.x += Math.max(-120, Math.min(120, event.movementX));
+      this.lookDelta.y += Math.max(-120, Math.min(120, event.movementY));
     });
     window.addEventListener('blur', () => this.reset());
     document.addEventListener('pointerlockchange', () => {
@@ -43,4 +43,3 @@ export class InputController {
     this.lookDelta.y = 0;
   }
 }
-

@@ -25,6 +25,8 @@ export class Game {
     this.world = new World(root.querySelector('[data-world]'));
     this.input = new InputController(this.world.renderer.domElement);
     this.movement = new PlayerMovement(this.world.camera, this.input, this.world.collision);
+    const savedSensitivity = Number(localStorage.getItem('fps-sensitivity')) || 1;
+    this.movement.setSensitivity(savedSensitivity);
     this.player = new Player(this.movement);
     this.economy = new Economy();
     this.audio = new AudioSystem();
@@ -62,8 +64,14 @@ export class Game {
       () => this.openBuy(),
       () => this.resume(),
       () => this.restart(),
-      (quality) => this.world.quality.apply(quality)
+      (quality) => this.world.quality.apply(quality),
+      (sensitivity) => {
+        this.movement.setSensitivity(sensitivity);
+        localStorage.setItem('fps-sensitivity', String(sensitivity));
+      }
     );
+    for (const input of root.querySelectorAll('[data-sensitivity]')) input.value = savedSensitivity;
+    for (const output of root.querySelectorAll('[data-sensitivity-value]')) output.textContent = savedSensitivity.toFixed(1);
     this.#bindEvents();
     this.#animate();
   }
